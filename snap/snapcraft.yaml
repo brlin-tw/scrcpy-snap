@@ -156,6 +156,9 @@ parts:
     source: https://github.com/libsdl-org/SDL.git
     source-tag: release-3.4.22
     plugin: cmake
+    override-pull: |
+      craftctl default
+      git apply "${CRAFT_PROJECT_DIR}/snap/local/patches/sdl3-cap-wl-shm-version-to-runtime-interface.patch"
     cmake-parameters:
       - -DCMAKE_BUILD_TYPE=Release
       - -DCMAKE_INSTALL_PREFIX=/usr
